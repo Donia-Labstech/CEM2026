@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>متوسطة الشهيد بوضريسة محمد الأمين — معاينة التطبيق</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Tajawal',sans-serif; direction:rtl; background:#f1f5f9; color:#333;}
+.layout{display:flex; min-height:100vh;}
+.sidebar{width:260px; min-height:100vh; background:linear-gradient(180deg,#0d2137 0%,#1a3a5c 100%); padding:1.5rem 1rem; flex-shrink:0;}
+.sidebar h2{color:#2ecc71; font-size:1rem; font-weight:700; margin-bottom:1rem; border-bottom:1px solid rgba(46,204,113,0.3); padding-bottom:0.5rem;}
+.sidebar-section{margin-bottom:1.2rem;}
+.sidebar-label{color:#a8d8ea; font-size:0.78rem; font-weight:600; margin-bottom:0.4rem; display:block;}
+.fake-select{background:rgba(255,255,255,0.1); border:1px solid rgba(46,204,113,0.4); border-radius:8px; padding:0.5rem 0.8rem; color:white; font-family:'Tajawal',sans-serif; font-size:0.9rem; width:100%;}
+.fake-input{background:rgba(255,255,255,0.1); border:1px solid rgba(46,204,113,0.4); border-radius:8px; padding:0.5rem 0.8rem; color:rgba(255,255,255,0.5); font-family:'Tajawal',sans-serif; font-size:0.9rem; width:100%;}
+.radio-group{display:flex; gap:0.5rem; flex-wrap:wrap;}
+.radio-btn{background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:white; border-radius:20px; padding:3px 12px; font-family:'Tajawal',sans-serif; font-size:0.82rem; cursor:pointer;}
+.radio-btn.active{background:#2ecc71; border-color:#2ecc71; color:#0d2137; font-weight:700;}
+.tab-btns{display:flex; flex-direction:column; gap:0.5rem;}
+.tab-btn{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); border-radius:8px; padding:0.5rem 0.8rem; font-family:'Tajawal',sans-serif; font-size:0.85rem; cursor:pointer; text-align:right;}
+.tab-btn.active{background:rgba(46,204,113,0.2); border-color:#2ecc71; color:white; font-weight:700;}
+.sidebar-footer{position:absolute; bottom:1.5rem; left:0; right:0; text-align:center; color:rgba(255,255,255,0.3); font-size:0.72rem;}
+.main{flex:1; padding:1.5rem; overflow:auto;}
+.header{background:linear-gradient(135deg,#0d2137 0%,#1a3a5c 50%,#0d6e3d 100%); border-radius:16px; padding:1.8rem 2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between; box-shadow:0 8px 32px rgba(13,33,55,0.25);}
+.header-emoji{font-size:3rem; margin-left:1.2rem;}
+.header-sub{color:#2ecc71; font-size:0.78rem; font-weight:600; letter-spacing:0.5px; margin-bottom:0.25rem;}
+.header-title{color:white; font-size:1.5rem; font-weight:800;}
+.header-desc{color:#a8d8ea; font-size:0.85rem; margin-top:0.3rem;}
+.header-badge{background:rgba(255,255,255,0.08); border:1px solid rgba(46,204,113,0.3); border-radius:12px; padding:0.8rem 1.2rem; text-align:center; color:white;}
+.stats{display:grid; grid-template-columns:repeat(6,1fr); gap:0.8rem; margin-bottom:1.2rem;}
+.stat-card{background:white; border-radius:12px; padding:0.8rem 0.6rem; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.07); border-right:4px solid #1a3a5c;}
+.stat-val{font-size:1.6rem; font-weight:800; color:#1a3a5c;}
+.stat-label{font-size:0.72rem; color:#888; margin-top:0.2rem;}
+.section-title{font-size:1rem; font-weight:700; color:#1a3a5c; margin-bottom:0.8rem; display:flex; align-items:center; gap:0.5rem;}
+.table-wrap{overflow-x:auto; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.08); margin-bottom:1.5rem;}
+table{width:100%; border-collapse:collapse; font-family:'Tajawal',sans-serif; font-size:0.9rem; background:white;}
+thead tr{background:linear-gradient(135deg,#0d2137,#1a3a5c); color:white;}
+th{padding:12px 14px; font-weight:700; white-space:nowrap;}
+.divider{border:none; border-top:2px solid #e2e8f0; margin:1.2rem 0;}
+.report-card{max-width:860px;}
+.card-header{background:linear-gradient(135deg,#0d2137,#1a3a5c); border-radius:16px 16px 0 0; padding:1.3rem 1.8rem; color:white; display:flex; justify-content:space-between; align-items:center;}
+.card-body{background:white; border:1px solid #e2e8f0; border-top:none; border-radius:0 0 16px 16px;}
+.avgs-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; padding:1.2rem 1.8rem; background:#f8fafc; border-bottom:1px solid #e2e8f0;}
+.avg-card{text-align:center; background:white; border-radius:12px; padding:0.9rem; box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.avg-val{font-size:1.7rem; font-weight:800;}
+.avg-lbl{font-size:0.8rem; color:#666; margin-top:0.2rem;}
+.export-btn{display:inline-block; background:linear-gradient(135deg,#1a3a5c,#2ecc71); color:white; padding:0.7rem 2rem; border-radius:8px; font-family:'Tajawal',sans-serif; font-weight:700; font-size:0.95rem; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.2); margin:0.5rem auto; display:block; text-align:center; max-width:300px;}
+.preview-badge{background:#e67e22; color:white; border-radius:8px; padding:0.4rem 1rem; font-size:0.8rem; font-weight:700; text-align:center; margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- Sidebar -->
+  <div class="sidebar" style="position:relative;">
+    <div style="font-size:1.5rem; font-weight:800; color:white; margin-bottom:0.3rem;">🏫 لوحة التحكم</div>
+    <div style="font-size:0.72rem; color:#2ecc71; margin-bottom:1.5rem;">متوسطة الشهيد بوضريسة</div>
+    <hr style="border-color:rgba(46,204,113,0.2); margin-bottom:1.2rem;">
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">📚 اختر القسم</span>
+      <div class="fake-select">القسم: 1 م 01 &nbsp;▾</div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">🔎 ابحث عن تلميذ</span>
+      <div class="fake-input">أدخل اسم التلميذ...</div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">⚥ الجنس</span>
+      <div class="radio-group">
+        <span class="radio-btn active">الكل</span>
+        <span class="radio-btn">ذكر</span>
+        <span class="radio-btn">أنثى</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">🔄 الإعادة</span>
+      <div class="radio-group">
+        <span class="radio-btn active">الكل</span>
+        <span class="radio-btn">نعم</span>
+        <span class="radio-btn">لا</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">📋 طريقة العرض</span>
+      <div class="tab-btns">
+        <div class="tab-btn active">📋 جدول النتائج</div>
+        <div class="tab-btn">📄 كشف نقاط فردي</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;bottom:1.5rem;left:0;right:0;text-align:center;color:rgba(255,255,255,0.3);font-size:0.7rem;line-height:1.6;">السنة الدراسية 2025 / 2026<br>جميع الحقوق محفوظة</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="preview-badge">🖥️ معاينة التطبيق — يُشغَّل فعلياً باستخدام: streamlit run app.py</div>
+
+    <!-- Header -->
+    <div class="header">
+      <div style="display:flex;align-items:center;">
+        <div class="header-emoji">🏫</div>
+        <div>
+          <div class="header-sub">الجمهورية الجزائرية الديمقراطية الشعبية</div>
+          <div class="header-title">متوسطة الشهيد بوضريسة محمد الأمين</div>
+          <div class="header-desc">منصة عرض نتائج الامتحانات — السنة الدراسية 2025 / 2026</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <div style="font-size:1.8rem;">📊</div>
+        <div style="font-size:0.75rem;margin-top:0.2rem;color:#a8d8ea;">لوحة النتائج</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card"><div class="stat-val">36</div><div class="stat-label">👥 إجمالي التلاميذ</div></div>
+      <div class="stat-card"><div class="stat-val">23</div><div class="stat-label">👦 ذكور</div></div>
+      <div class="stat-card"><div class="stat-val">13</div><div class="stat-label">👧 إناث</div></div>
+      <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">🔄 المعيدون</div></div>
+      <div class="stat-card"><div class="stat-val">21</div><div class="stat-label">✅ ناجحون</div></div>
+      <div class="stat-card"><div class="stat-val">11.16</div><div class="stat-label">📈 المعدل العام</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Table -->
+    <div class="section-title">📋 نتائج القسم: 1 م 01 (36 تلميذ) — أول 10 صفوف للمعاينة</div>
+    <div class="table-wrap">
+      <table dir="rtl">
+        <thead>
+          <tr>
+            <th style="padding:12px 14px; text-align:center;">الرقم</th>
+            <th style="padding:12px 14px; text-align:right;">اللقب والاسم</th>
+            <th style="padding:12px 14px; text-align:center;">الجنس</th>
+            <th style="padding:12px 14px; text-align:center;">الإعادة</th>
+            <th style="padding:12px 14px; text-align:center;">معدل الفصل 1</th>
+            <th style="padding:12px 14px; text-align:center;">معدل الفصل 2</th>
+            <th style="padding:12px 14px; text-align:center;">معدل الفصل 3</th>
+            <th style="padding:12px 14px; text-align:center;">التقدير</th>
+          </tr>
+        </thead>
+        <tbody>
+    <tr style="background:#f8fafc;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">1</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">بوضريسة شهد </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.05</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.78</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.64</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">ممتاز</span></td>
+    </tr>
+    <tr style="background:#ffffff;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">2</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">سالمي رؤى نور اليقين </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.03</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.77</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.63</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">ممتاز</span></td>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">3</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">بوضريسة اريج منة الرحمان </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.08</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.32</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.20</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">ممتاز</span></td>
+    </tr>
+    <tr style="background:#ffffff;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">4</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">ديلمي رشا </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.44</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.86</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">19.14</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">ممتاز</span></td>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">5</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">محدب سارة </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">18.05</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">18.76</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">17.15</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد جداً</span></td>
+    </tr>
+    <tr style="background:#ffffff;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">6</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">بلعجوز عبد الرحمان </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👦 ذكر</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">14.99</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#27ae60;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">16.50</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">15.59</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد جداً</span></td>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">7</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">محدب ايوب </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👦 ذكر</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">15.04</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">14.28</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">15.18</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#8e44ad;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد</span></td>
+    </tr>
+    <tr style="background:#ffffff;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">8</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">بن التومي ايمن </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👦 ذكر</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">13.22</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">14.62</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">14.03</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#8e44ad;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد</span></td>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">9</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">بن التومي مهدي </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👦 ذكر</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#e67e22;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">11.44</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">14.03</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">13.33</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#8e44ad;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد</span></td>
+    </tr>
+    <tr style="background:#ffffff;">
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#888;">10</td>
+      <td style="font-weight:600;color:#1a3a5c;padding:10px 14px;border-bottom:1px solid #e2e8f0;">محدب رحمة </td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;">👧 أنثى</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;color:#27ae60;font-weight:700;">لا</td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">13.22</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">13.42</span></td><td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#2980b9;color:white;padding:3px 10px;border-radius:20px;font-weight:700;font-size:0.9rem;">13.28</span></td>
+      <td style="text-align:center;padding:10px 14px;border-bottom:1px solid #e2e8f0;"><span style="background:#8e44ad;color:white;padding:3px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;">جيد</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Report Card Preview -->
+    <div class="section-title">📄 كشف النقاط الفردي — بوضريسة شهد </div>
+    <div class="report-card">
+      <div class="card-header">
+        <div>
+          <div style="font-size:0.75rem; color:#2ecc71; font-weight:600; margin-bottom:0.3rem;">كشف النقاط الفردي</div>
+          <div style="font-size:1.2rem; font-weight:800;">بوضريسة شهد </div>
+          <div style="font-size:0.8rem; color:#a8d8ea; margin-top:0.25rem;">القسم: 1 م 01 &nbsp;|&nbsp; الجنس: أنثى &nbsp;|&nbsp; الإعادة: لا</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(46,204,113,0.4);border-radius:12px;padding:0.8rem 1.2rem;text-align:center;">
+          <div style="font-size:1.8rem;font-weight:800;color:#2ecc71;">19.49</div>
+          <div style="font-size:0.75rem;color:#a8d8ea;">المعدل الإجمالي</div>
+          <div style="margin-top:0.3rem;background:#27ae60;color:white;padding:2px 10px;border-radius:20px;font-size:0.8rem;font-weight:700;display:inline-block;">ممتاز</div>
+        </div>
+      </div>
+      <div class="avgs-row"><div style='text-align:center;background:white;border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #27ae60;'><div style='font-size:1.8rem;font-weight:800;color:#27ae60;'>19.05</div><div style='font-size:0.85rem;color:#666;margin-top:0.3rem;'>معدل ف 1</div></div><div style='text-align:center;background:white;border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #27ae60;'><div style='font-size:1.8rem;font-weight:800;color:#27ae60;'>19.78</div><div style='font-size:0.85rem;color:#666;margin-top:0.3rem;'>معدل ف 2</div></div><div style='text-align:center;background:white;border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #27ae60;'><div style='font-size:1.8rem;font-weight:800;color:#27ae60;'>19.64</div><div style='font-size:0.85rem;color:#666;margin-top:0.3rem;'>معدل ف 3</div></div></div>
+      <div style="overflow-x:auto;">
+        <table dir="rtl" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="padding:10px 16px;text-align:right;color:#1a3a5c;border-bottom:2px solid #e2e8f0;">المادة</th>
+              <th style="padding:10px 16px;text-align:center;color:#1a3a5c;border-bottom:2px solid #e2e8f0;">الفصل الأول</th>
+              <th style="padding:10px 16px;text-align:center;color:#1a3a5c;border-bottom:2px solid #e2e8f0;">الفصل الثاني</th>
+              <th style="padding:10px 16px;text-align:center;color:#1a3a5c;border-bottom:2px solid #e2e8f0;">الفصل الثالث</th>
+            </tr>
+          </thead>
+          <tbody><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>اللغة العربية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>اللغة الأمازيغية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>اللغة الفرنسية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.67</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.17</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>اللغة الإنجليزية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التربية الإسلامية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.33</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التربية المدنية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.17</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.33</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التاريخ والجغرافيا</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.17</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>الرياضيات</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>علوم الطبيعة والحياة</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>19.83</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>العلوم الفيزيائية والتكنولوجيا</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#2980b9;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>15.33</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>20.00</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>18.67</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>المعلوماتية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التربية التشكيلية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td></tr><tr style='background:#f8fafc;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التربية الموسيقية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='color:#aaa;'>—</span></td></tr><tr style='background:#fff;'><td style='padding:9px 16px;font-weight:600;color:#1a3a5c;border-bottom:1px solid #e2e8f0;'>التربية البدنية والرياضية</td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>18.50</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>17.42</span></td><td style='text-align:center;padding:9px 16px;border-bottom:1px solid #e2e8f0;'><span style='background:#27ae60;color:white;padding:2px 10px;border-radius:12px;font-weight:700;font-size:0.9rem;'>18.33</span></td></tr></tbody>
+        </table>
+      </div>
+      <div style="padding:1rem; text-align:center; color:#aaa; font-size:0.78rem; border-top:1px solid #e2e8f0;">
+        متوسطة الشهيد بوضريسة محمد الأمين — السنة الدراسية 2025 / 2026
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div style="max-width:300px; margin:0 auto;">
+      <div class="export-btn">⬇️ تصدير الجدول كملف HTML</div>
+    </div>
+    <div style="text-align:center; color:#aaa; font-size:0.78rem; margin-top:2rem; padding-bottom:2rem;">
+      لتشغيل التطبيق الحقيقي: <code style="background:#e2e8f0; padding:2px 8px; border-radius:4px; color:#1a3a5c; font-size:0.82rem;">streamlit run app.py</code>
+    </div>
+  </div>
+</div>
+</body>
+</html>
